@@ -44,13 +44,14 @@ tnt_cli_t tnt_cli(int argc, char **argv, int *err) {
 			{ "head-count", required_argument, 0, 'n' },
 			{ "no-newline", no_argument, 0, 'l' },
 			{ "zero-terminated", no_argument, 0, 'z' },
-			{ "echo", no_argument, 0, 'e' },
+      { "sort-first", no_argument, 0, 't' },
+      { "echo", no_argument, 0, 'e' },
 			{ "help", no_argument, 0, 'h' },
 			{ "version", no_argument, 0, 'V' },
 			{ 0, 0, 0, 0 }
 		};
 
-		c = getopt_long(argc, argv, "hVi:o:s:d:g:p:n:lze", long_options, &option_index);
+		c = getopt_long(argc, argv, "hVi:o:s:d:g:p:n:lzte", long_options, &option_index);
 
 		if(c == -1)
 			break;
@@ -97,6 +98,9 @@ tnt_cli_t tnt_cli(int argc, char **argv, int *err) {
 			case 'z':
 				cli.flags |= TNT_ZEROTERM;
 				cli.delim = '\0';
+        break;
+      case 't':
+        cli.flags |= TNT_SORTFIRST;
 				break;
 			case 'e':
 				cli.flags |= TNT_ECHO;
@@ -148,7 +152,8 @@ void print_help_text(char *progname) {
 			"-n, --head-count ........ output only first N elements from shuffled list\n"
 			"-l, --no-newline ........ omit new line at the end\n"
 			"-z, --zero-terminated ... set delimiter to NULL ('\\0')\n"
-			"-h, --help .............. show help and exit\n"
+			"-t, --sort-first ........ sort before shuffle\n"
+      "-h, --help .............. show help and exit\n"
 			"-V, --version ........... show version and exit\n",
 			progname);
 }

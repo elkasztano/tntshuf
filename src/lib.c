@@ -466,6 +466,24 @@ int tnt_output_tokens(const char *file_path, const tnt_token_t *tokens, size_t c
 	return TNT_OK;
 }
 
+static int tnt_token_cmp(const void *lhs, const void *rhs) {
+  const tnt_token_t *a = lhs;
+  const tnt_token_t *b = rhs;
+  const size_t common = a->len < b->len ? a->len : b->len;
+  if (common > 0) {
+    const int order = memcmp(a->ptr, b->ptr, common);
+    if (order != 0) return order;
+  }
+  if (a->len < b->len) return -1;
+  if (a->len > b->len) return 1;
+  return 0;
+}
+
+void tnt_sort_tokens(tnt_token_t *tokens, size_t count) {
+  if (tokens == NULL || count < 2) return;
+  qsort(tokens, count, sizeof *tokens, tnt_token_cmp);
+}
+
 void tnt_shuffle_tokens(tnt_token_t *tokens, size_t count, size_t k) {
 	if (k > count || k < 1) return;
 

@@ -52,6 +52,10 @@ int main(int argc, char **argv) {
 
 	k = (cli.n < count) ? cli.n : count;
 
+  if (cli.flags & TNT_SORTFIRST) {
+    tnt_sort_tokens(tokens, count);
+  }
+
 	if (cli.generator != NULL) {
 		tnt_shuffle_tokens(tokens, count, k);
 	} else if (cli.permutator != NULL) {

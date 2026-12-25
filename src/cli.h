@@ -7,6 +7,7 @@
 #define TNT_NONEWLINE (1 << 1)
 #define TNT_ZEROTERM (1 << 2)
 #define TNT_ECHO (1 << 3)
+#define TNT_SORTFIRST (1 << 4)
 
 typedef struct {
 	uint64_t seed;

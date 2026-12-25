@@ -38,6 +38,9 @@ int tnt_prng_init_random(uint64_t *state, size_t n);
  * if file is NULL the function reads from stdin */
 int tnt_read_tokens(const char *file_path, char delim, tnt_token_t **tokens_out, size_t *count, char **raw_buf_out);
 
+/* sort tokens */
+void tnt_sort_tokens(tnt_token_t *tokens, size_t count);
+
 /* Fisher-Yates shuffle of tokens array */
 void tnt_shuffle_tokens(tnt_token_t *tokens, size_t count, size_t k);
 

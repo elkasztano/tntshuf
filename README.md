@@ -9,6 +9,7 @@ Blow up the order of your lists. `tntshuf` is a lightweight C command-line utili
 - **Fisher-Yates shuffling algorithm** for random permutations
 - **Selectable PRNGs**: Xoshiro256PlusPlus (recommended), Xoroshiro1024PlusPlus (for larger lists), SplitMix64 or Xorshift64Star
 - **Selectable deterministic permutation algorithms**: Milk shuffle, Mongean shuffle, Faro shuffle
+- **Optional sorting before shuffle**: Sort first, then shuffle. Useful if your input arrives in a different order each time, and you need reproducible results by using a fixed seed or a permutation algorithm.
 - **Arbitrary delimiters**: Use any character to separate tokens (defaults to newline)
 - **stdin/stdout I/O**: Simple, composable pipeline behavior
 - **Optional file-based I/O**: Specify input and/or output file
@@ -21,6 +22,7 @@ Blow up the order of your lists. `tntshuf` is a lightweight C command-line utili
 - **Memory-bound**: All tokens and the raw input buffer must fit in memory (Fisher-Yates requires loading the entire input). The output is also assembled in memory before being written in a single bulk operation.
 - **Limited number of sequences**: The 64-bit PRNGs can only produce at most 2^64 distinct sequences.
   For lists with more than 20 elements, Xoshiro256PlusPlus or Xoroshiro1024PlusPlus is recommended.
+- **Sort in unsigned byte order**: The optional sorting before the shuffle is in unsigned byte order only, so language-specific special characters come after `z`.
 
 ## Building
 
@@ -69,6 +71,7 @@ tntshuf [options]
 | `-l`   | `--no-newline`      | —          | Omit the trailing newline from the output.                                     |
 | `-z`   | `--zero-terminated` | —          | Set delimiter to NULL (`'\0'`).                                                |
 | `-e`   | `--echo`            | —          | Treat each argument as input line.                                             |
+| `-t`   | `--sort-first`      | —          | Sort first, then shuffle.                                                      |
 | `-h`   | `--help`            | —          | Show help and exit.                                                            |
 | `-V`   | `--version`         | —          | Show version and exit.                                                         |
 
@@ -140,6 +143,14 @@ Generators and Permutators are **mutually exclusive**. Following standard POSIX 
 - Simulate card shuffle with four consecutive milk permutations:
   ```bash
   tntshuf -i deck.txt -p milk:4
+  ```
+- Sort before shuffle:
+  ```bash
+  tntshuf --echo a c b d --sort-first -p milk
+  ```
+  This will give you the same output as:
+  ```bash
+  tntshuf --echo b a d c --sort-first -p milk
   ```
 
 ## Algorithms
