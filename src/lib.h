@@ -18,8 +18,8 @@
 #define TNT_ERR_INVALID_PERM	11
 
 typedef struct {
-	char *ptr;
-	size_t len;
+  char *ptr;
+  size_t len;
 } tnt_token_t;
 
 /* select PRNG */
